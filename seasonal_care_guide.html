@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>季節別 お悩みケアガイド</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #faf8f4;
+  --paper: #f3f0e8;
+  --ink: #1c1a16;
+  --ink2: #5a5650;
+  --ink3: #9a9690;
+  --rule: rgba(28,26,22,0.1);
+
+  --hair-hue: #7c6a55;
+  --hair-light: #f5f0e8;
+  --hair-mid: #e8ddd0;
+  --hair-accent: #5c4a35;
+
+  --eye-hue: #4a6670;
+  --eye-light: #eaf3f5;
+  --eye-mid: #d0e5ea;
+  --eye-accent: #2a4650;
+
+  --nail-hue: #8a5a70;
+  --nail-light: #f5eef2;
+  --nail-mid: #e8d5e0;
+  --nail-accent: #5a2a40;
+
+  --skin-hue: #7a6858;
+  --skin-light: #f5f0ec;
+  --skin-mid: #e8ddd5;
+  --skin-accent: #4a3828;
+
+  --spring: #c8a8b8;
+  --summer: #a8b8c8;
+  --autumn: #c8a878;
+  --winter: #9898b8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── Header ── */
+.site-header {
+  padding: 40px 40px 28px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.logo span {
+  display: block;
+  font-size: 11px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--ink3);
+  margin-top: 4px;
+}
+
+.header-note {
+  font-size: 11px;
+  color: var(--ink3);
+  text-align: right;
+  line-height: 1.8;
+  max-width: 280px;
+}
+
+/* ── Season tabs ── */
+.season-nav {
+  display: flex;
+  padding: 0 40px;
+  border-bottom: 1px solid var(--rule);
+  gap: 0;
+  overflow-x: auto;
+}
+
+.season-btn {
+  padding: 14px 28px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink3);
+  letter-spacing: 0.1em;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.season-btn:hover { color: var(--ink); }
+
+.season-btn.active {
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom-color: var(--ink);
+}
+
+.season-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+}
+
+/* ── Category tabs ── */
+.cat-nav {
+  display: flex;
+  gap: 8px;
+  padding: 20px 40px 0;
+  overflow-x: auto;
+}
+
+.cat-btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--rule);
+  background: none;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink3);
+  letter-spacing: 0.06em;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+
+.cat-btn:hover { color: var(--ink); border-color: rgba(28,26,22,0.25); }
+
+.cat-btn.active[data-cat="hair"] { background: var(--hair-light); border-color: var(--hair-hue); color: var(--hair-accent); }
+.cat-btn.active[data-cat="eye"]  { background: var(--eye-light);  border-color: var(--eye-hue);  color: var(--eye-accent); }
+.cat-btn.active[data-cat="nail"] { background: var(--nail-light); border-color: var(--nail-hue); color: var(--nail-accent); }
+.cat-btn.active[data-cat="skin"] { background: var(--skin-light); border-color: var(--skin-hue); color: var(--skin-accent); }
+
+/* ── Main content ── */
+.main {
+  padding: 28px 40px 60px;
+}
+
+.season-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--ink3);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.season-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ── Card grid ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  padding: 24px;
+  position: relative;
+  transition: box-shadow 0.2s;
+  animation: fadeUp 0.25s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card:hover { box-shadow: 0 4px 24px rgba(28,26,22,0.07); z-index: 1; }
+
+.card-cat-bar {
+  height: 3px;
+  border-radius: 0;
+  margin: -24px -24px 18px;
+  border-radius: 0;
+}
+
+.hair .card-cat-bar  { background: var(--hair-hue); }
+.eye  .card-cat-bar  { background: var(--eye-hue); }
+.nail .card-cat-bar  { background: var(--nail-hue); }
+.skin .card-cat-bar  { background: var(--skin-hue); }
+
+.card-concern {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.card-trigger {
+  font-size: 11px;
+  color: var(--ink3);
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.6;
+}
+
+.section-title {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--ink3);
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.cause-text {
+  font-size: 12px;
+  color: var(--ink2);
+  line-height: 1.75;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.care-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.care-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12px;
+  color: var(--ink2);
+  line-height: 1.55;
+}
+
+.care-num {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px;
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.hair .care-num  { background: var(--hair-mid);  color: var(--hair-accent); }
+.eye  .care-num  { background: var(--eye-mid);   color: var(--eye-accent); }
+.nail .care-num  { background: var(--nail-mid);  color: var(--nail-accent); }
+.skin .care-num  { background: var(--skin-mid);  color: var(--skin-accent); }
+
+/* ── Merchandise slot ── */
+.merch-slot {
+  margin-top: 14px;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+
+.merch-label {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hair  .merch-label { color: var(--hair-accent); }
+.eye   .merch-label { color: var(--eye-accent); }
+.nail  .merch-label { color: var(--nail-accent); }
+.skin  .merch-label { color: var(--skin-accent); }
+
+.merch-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.merch-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px dashed rgba(28,26,22,0.2);
+  background: none;
+  padding: 4px 0;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 12px;
+  color: var(--ink);
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.merch-input::placeholder { color: var(--ink3); font-size: 11px; }
+.merch-input:focus { border-bottom-color: var(--ink); }
+
+.merch-input.filled {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+/* ── Talk cue badge ── */
+.talk-cue {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1.65;
+  font-style: italic;
+  color: var(--ink2);
+}
+
+.hair .talk-cue  { background: var(--hair-light); }
+.eye  .talk-cue  { background: var(--eye-light); }
+.nail .talk-cue  { background: var(--nail-light); }
+.skin .talk-cue  { background: var(--skin-light); }
+
+.talk-cue::before {
+  content: '💬 ';
+  font-style: normal;
+  font-size: 12px;
+}
+
+/* ── Empty state ── */
+.empty {
+  padding: 60px 0;
+  text-align: center;
+  color: var(--ink3);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  grid-column: 1 / -1;
+}
+
+/* ── Print / export hint ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.toolbar-note { font-size: 11px; color: var(--ink3); }
+
+.print-btn {
+  padding: 7px 18px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: #fff;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 11px;
+  color: var(--ink2);
+  letter-spacing: 0.06em;
+  transition: background 0.15s;
+}
+
+.print-btn:hover { background: var(--ink); color: #fff; }
+
+@media print {
+  .season-nav, .cat-nav, .toolbar { display: none; }
+  .card { break-inside: avoid; }
+  .merch-input { border-bottom: 1px dashed #ccc; }
+}
+
+@media (max-width: 600px) {
+  .site-header { padding: 24px 20px 20px; flex-direction: column; align-items: flex-start; }
+  .season-nav, .cat-nav, .main { padding-left: 16px; padding-right: 16px; }
+  .toolbar { padding: 14px 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">
+    季節別 お悩みケアガイド
+    <span>YASUNAGA — SEASONAL CARE REFERENCE</span>
+  </div>
+  <p class="header-note">
+    悩みの原因・ケア方法を確認し<br>
+    右下の商材欄に自社商品を記入してご活用ください
+  </p>
+</header>
+
+<nav class="season-nav" id="seasonNav">
+  <button class="season-btn active" data-season="spring">
+    <span class="season-dot" style="background:#c8a8b8"></span>春 Spring
+  </button>
+  <button class="season-btn" data-season="summer">
+    <span class="season-dot" style="background:#78a8c8"></span>夏 Summer
+  </button>
+  <button class="season-btn" data-season="autumn">
+    <span class="season-dot" style="background:#c8a858"></span>秋 Autumn
+  </button>
+  <button class="season-btn" data-season="winter">
+    <span class="season-dot" style="background:#9898c8"></span>冬 Winter
+  </button>
+</nav>
+
+<div class="cat-nav" id="catNav">
+  <button class="cat-btn active" data-cat="all">すべて</button>
+  <button class="cat-btn" data-cat="hair">頭皮・髪（美容室）</button>
+  <button class="cat-btn" data-cat="eye">まつ毛・目元（アイ）</button>
+  <button class="cat-btn" data-cat="nail">爪・手元（ネイル）</button>
+  <button class="cat-btn" data-cat="skin">肌・ボディ（エステ）</button>
+</div>
+
+<main class="main">
+  <div class="season-label" id="seasonLabel">春のお悩み — SPRING CONCERNS</div>
+  <div class="cards" id="cardsGrid"></div>
+</main>
+
+<div class="toolbar">
+  <p class="toolbar-note">商材欄への入力内容はブラウザを閉じると消えます。印刷して手書き記入もできます。</p>
+  <button class="print-btn" onclick="window.print()">印刷する</button>
+</div>
+
+<script>
+const DB = {
+  spring: [
+    {
+      cat: 'hair',
+      concern: 'カラーの退色が早い',
+      trigger: '「先月染めたのにもう色が落ちてきた」という声が増える3〜5月',
+      cause: '春の紫外線量は冬の約3倍。メラニン色素だけでなくカラー色素も酸化・分解が進む。また花粉シーズン特有の頻繁なシャンプーも退色を加速させる。',
+      cares: [
+        'カラー施術後のpH調整で色持ちの土台をつくる',
+        '紫外線カット成分配合のアウトバスで日常防御',
+        'カラーキープ専用シャンプー・トリートメントをホームケアに組み込む',
+      ],
+      talk: '「この時期、紫外線でカラーの色素が酸化して抜けやすくなるんですよ。お家でのケアで持ちが全然変わります。」',
+    },
+    {
+      cat: 'hair',
+      concern: '頭皮のかゆみ・フケ',
+      trigger: '花粉症シーズン、気温差が大きい3〜4月',
+      cause: '花粉や黄砂などのアレルゲンが頭皮に付着し炎症を引き起こす。気温の上昇で皮脂分泌も増えるが、春風で水分は奪われるため、乾性フケと脂性フケが混在しやすい。',
+      cares: [
+        '低刺激・弱酸性のスカルプシャンプーで優しく洗浄',
+        '頭皮専用の保湿ローション・美容液でバリア機能を補修',
+        '花粉シーズン中は洗浄頻度より「洗い方」の質を上げる',
+      ],
+      talk: '「花粉が頭皮にも付くって意外と知られていないんですよね。洗い流し残しが炎症の原因になります。」',
+    },
+    {
+      cat: 'hair',
+      concern: '静電気・パサつき・広がり',
+      trigger: '空気が乾燥している3月〜GW前後',
+      cause: '冬の乾燥ダメージが蓄積したまま春を迎えるため、キューティクルが開いた状態。静電気でほこりや花粉が髪に吸着しやすくなり、さらにダメージが進む悪循環が起きる。',
+      cares: [
+        'ドライ前の洗い流さないトリートメントで摩擦を軽減',
+        'タンパク質補修成分（ケラチン・シルク）配合のヘアマスクを週1で使用',
+        '静電気防止成分入りスタイリング剤でコーティング',
+      ],
+      talk: '「冬のダメージが春に一気に出てくるんです。この時期の集中ケアが夏の仕上がりに直結します。」',
+    },
+    {
+      cat: 'eye',
+      concern: 'まつ毛エクステが取れやすい',
+      trigger: '花粉症で目をこする・洗顔回数が増える3〜4月',
+      cause: '花粉症による目元の痒みで無意識に目をこする回数が増え、グルーへの摩擦・油分付着が起きる。また抗アレルギー薬（抗ヒスタミン剤）の服用でまつ毛自体が乾燥し、グルーの密着度が落ちることも。',
+      cares: [
+        '耐久性・耐油性の高いグルーに季節切り替え',
+        'まつ毛美容液でまつ毛自体の強度を上げる',
+        '目元専用クレンジングを提案し正しいケアを定着させる',
+      ],
+      talk: '「花粉の時期は目をこすりがちで、それがエクステのモチに一番影響するんです。」',
+    },
+    {
+      cat: 'eye',
+      concern: 'まつ毛が抜けやすい・細くなった気がする',
+      trigger: '春の季節の変わり目（3〜5月）',
+      cause: '人間の毛髪サイクルは季節と連動しており、春は「換毛期」。頭髪と同様にまつ毛も春に抜けやすくなる。さらに花粉症による目元への刺激がヘアサイクルを乱す。',
+      cares: [
+        'まつ毛育毛成分（ペプチド・ビオチン）配合の美容液でケア',
+        '施術周期を少し短めに設定し抜けた本数を補いながら維持',
+        '目元のクレンジングを油分の少ないものに変更',
+      ],
+      talk: '「春はまつ毛も換毛期で抜けやすい季節です。美容液でケアすると2〜3ヶ月で変わってきますよ。」',
+    },
+    {
+      cat: 'nail',
+      concern: '爪が割れやすい・二枚爪になる',
+      trigger: '空気が乾燥している3月〜GW前後',
+      cause: '冬の乾燥が爪の水分を奪い、柔軟性が低下した状態で春を迎える。爪は18%の水分を含むが、冬の乾燥でこれが著しく低下。薄くなった爪板は外力でへき開しやすい。',
+      cares: [
+        'キューティクルオイルを毎日塗布し水分・油分バランスを整える',
+        'ネイルストレングナー（補強成分配合のベースコート）で保護',
+        '手洗い後の保湿を習慣化するよう提案',
+      ],
+      talk: '「冬のダメージが爪にも出てくる季節です。キューティクルオイルを毎日塗るだけでかなり変わります。」',
+    },
+    {
+      cat: 'nail',
+      concern: 'ジェルネイルのリフト（浮き）が早い',
+      trigger: '気温・湿度が急激に変化する3〜4月',
+      cause: '気温差が大きい時期は爪が収縮・膨張を繰り返し、ジェルとの密着が緩みやすい。また春の発汗増加で爪のサイドや根元から油分が浸透しやすくなる。',
+      cares: [
+        '施術前のプレパレーション（油分・水分の除去）を丁寧に行う',
+        '根元のキューティクルケアを念入りに実施',
+        'リフト防止に特化したプライマーやベースジェルを使用',
+      ],
+      talk: '「この時期は気温差で爪が動いてジェルが浮きやすくなります。施術前の下処理がモチを大きく左右します。」',
+    },
+    {
+      cat: 'skin',
+      concern: '肌荒れ・敏感肌が悪化する',
+      trigger: '花粉シーズン・気温差が激しい3〜5月',
+      cause: '花粉・黄砂・PM2.5などの外的刺激が肌のバリア機能を低下させ、刺激に過敏な状態に。また気温の寒暖差で皮脂バランスが崩れ、Tゾーンは脂っぽいのに頬はカサカサという混合肌状態になりやすい。',
+      cares: [
+        '低刺激処方のクレンジング・洗顔料に切り替え',
+        'セラミド・ヒアルロン酸でバリア機能を補修・保湿',
+        'SPFケアを日常に組み込みながら紫外線×花粉ダブルダメージを防ぐ',
+      ],
+      talk: '「花粉は肌にも付着してバリアを壊すんです。この時期はいつも以上に優しいケアが必要です。」',
+    },
+    {
+      cat: 'skin',
+      concern: '毛穴の開き・黒ずみが目立つ',
+      trigger: '気温上昇で皮脂分泌が増える4〜5月',
+      cause: '気温が上がり皮脂分泌が増加するが、冬の乾燥でターンオーバーが乱れているため、角質が厚く毛穴に皮脂が詰まりやすい。外出機会が増えることで汚れの蓄積も起きる。',
+      cares: [
+        '酵素洗顔や角質ケアで詰まりを除去（週1〜2回）',
+        '収れん化粧水やポアケア美容液で毛穴を引き締め',
+        'エステではケミカルピーリングやクレイパックを提案',
+      ],
+      talk: '「気温が上がると皮脂が増えて毛穴に詰まりやすくなります。この時期にしっかりリセットしておくと夏の肌が変わります。」',
+    },
+  ],
+  summer: [
+    {
+      cat: 'hair',
+      concern: 'カラー・パーマのダメージが激しい',
+      trigger: '紫外線量が最大になる7〜8月',
+      cause: '夏の紫外線はUV-BだけでなくUV-Aも強く、メラニンとともにコルテックス（髪の内部タンパク質）を分解。さらに海水・プールの塩素・紫外線の三重ダメージが蓄積する。',
+      cares: [
+        'UVカット成分配合のヘアミルク・スプレーを毎日使用',
+        'サロンでの集中補修トリートメントを繁忙期前後に提案',
+        '海・プール後はすぐに水で流す習慣とアフターケアの重要性を伝える',
+      ],
+      talk: '「夏の髪ダメージは紫外線・塩分・塩素の三重攻撃です。予防ケアをするかしないかで秋の仕上がりが全然変わります。」',
+    },
+    {
+      cat: 'hair',
+      concern: '湿気で広がる・スタイルが決まらない',
+      trigger: '梅雨〜真夏（6〜8月）の高湿度環境',
+      cause: 'キューティクルが開いた状態の髪は水分を吸収しやすく、内部の結合が乱れてうねりや広がりが起きる。ダメージ毛ほどキューティクルが開いているため影響が大きい。',
+      cares: [
+        'ケラチン補修・縮毛矯正など施術での根本解決を提案',
+        '湿気をはじくコーティング系アウトバストリートメント',
+        '速乾性の高いドライ法でキューティクルを早期に閉じる',
+      ],
+      talk: '「湿気で広がるのは、髪が水分を吸ってしまっているんです。コーティングで外からガードするのが一番手っ取り早いです。」',
+    },
+    {
+      cat: 'hair',
+      concern: '頭皮の匂い・べたつきが気になる',
+      trigger: '汗をかきやすい6〜9月',
+      cause: '高温多湿で頭皮の常在菌が増殖しやすい環境に。皮脂と汗が混合して酸化し、匂いの原因物質（ノネナール、イソ吉草酸など）が発生。毛穴の詰まりも頭皮環境を悪化させる。',
+      cares: [
+        'スカルプシャンプー（殺菌・皮脂コントロール成分配合）に切り替え',
+        '頭皮の週1スペシャルケア（クレイ系・炭素系パック）の習慣化',
+        '頭皮用のさっぱり系ローションを日中の気になる時間帯に',
+      ],
+      talk: '「頭皮の匂いの原因は雑菌と皮脂の酸化です。シャンプーの種類を変えるだけでかなり改善します。」',
+    },
+    {
+      cat: 'eye',
+      concern: 'グルーが白化する・持ちが悪くなる',
+      trigger: '汗・高温多湿な7〜8月',
+      cause: 'グルーの主成分シアノアクリレートは湿度が高すぎると硬化速度が速くなりすぎて白化（白いもやがかかる）する。また汗の水分・油分がグルーを加水分解し、密着力を急低下させる。',
+      cares: [
+        '夏用（低湿度対応）グルーに切り替え',
+        'グルーの使用量を季節に合わせて微調整',
+        'コーティング剤で施術後の防水・防湿加工を提案',
+      ],
+      talk: '「夏のグルーの持ちの悪さは、汗と湿気が原因なんです。季節でグルーを変えると全然モチが違います。」',
+    },
+    {
+      cat: 'eye',
+      concern: '目元の日焼け・色素沈着',
+      trigger: '海・屋外レジャーが増える7〜8月',
+      cause: '目元の皮膚は顔の中で最も薄く（約0.5mm）、紫外線ダメージを受けやすい。サングラスをしない場合、目の周りにメラニンが沈着しくすみ・シワの原因になる。まつ毛自体もUV-Bで脆化する。',
+      cares: [
+        'UVカット成分配合のまつ毛美容液を提案',
+        'アイクリーム（美白・抗酸化成分配合）で目元ケアを習慣化',
+        '施術後のコーティング剤でまつ毛自体を紫外線からガード',
+      ],
+      talk: '「目元って意外と日焼けするんです。まつ毛美容液でまつ毛自体もUVケアできますよ。」',
+    },
+    {
+      cat: 'nail',
+      concern: '夏ネイルの色落ち・変色',
+      trigger: '海・プール・紫外線が強い7〜8月',
+      cause: '日焼け止めに含まれる油分・化学成分がジェルネイルを侵し、変色・浮きを引き起こす。また塩水・塩素もジェルを劣化させる。鮮やかな夏カラーほど退色が目立ちやすい。',
+      cares: [
+        '日焼け止めを塗る前にネイルをコーティングする習慣を提案',
+        '塩素・塩水に強いトップジェルへのアップグレード提案',
+        '海・プール前後のケアアドバイスをカードで提供',
+      ],
+      talk: '「日焼け止めの成分がジェルを変色させるんです。手に塗ったらネイルに触れる前に乾かすのが一番の対策です。」',
+    },
+    {
+      cat: 'nail',
+      concern: '手の甲・指先の日焼け',
+      trigger: '紫外線が強い5〜8月',
+      cause: '手の甲は顔と同様に紫外線にさらされやすい部位だが、日焼け止めのケアが後回しになりがち。ハンドル操作・屋外作業で意外なほど強いダメージを受ける。',
+      cares: [
+        'SPF配合のハンドクリームをネイル後の仕上げに提案',
+        '美白・シミ予防成分配合のハンドセラム',
+        'ホワイトニングネイルセラム（爪の黄ばみ予防）',
+      ],
+      talk: '「手の日焼けって顔より気づきにくいんですよね。ハンドクリームをSPF入りに変えるだけで全然違います。」',
+    },
+    {
+      cat: 'skin',
+      concern: '日焼けによるシミ・ニキビ・炎症',
+      trigger: '紫外線が最強になる7〜8月、日焼け後',
+      cause: '紫外線がメラノサイトを活性化しメラニンが大量生成される。同時に紫外線による酸化ストレスが真皮コラーゲンを破壊。日焼け直後の炎症を放置するとシミが定着しやすくなる。',
+      cares: [
+        '日焼け直後の48時間は鎮静・冷却・保湿を最優先',
+        'ビタミンC誘導体・トラネキサム酸配合の美白ケアを早期スタート',
+        '日焼け後ケアのエステメニューと自宅ケアをセットで提案',
+      ],
+      talk: '「日焼けのシミは48時間以内のケアが勝負なんです。この時期はアフターケアで予防できるシミがたくさんあります。」',
+    },
+    {
+      cat: 'skin',
+      concern: '背中・デコルテのニキビ・毛穴',
+      trigger: '汗をかきやすい6〜9月',
+      cause: '夏は背中・デコルテの皮脂分泌が増加し、汗・摩擦（衣類）と合わさって毛穴が詰まりやすい。露出機会が増えるため悩みが顕在化する季節でもある。',
+      cares: [
+        '殺菌・抗炎症成分配合のボディウォッシュ',
+        '角質ケア系のボディスクラブを週1〜2回',
+        'エステではバックフェイシャル（背中ケアメニュー）を提案',
+      ],
+      talk: '「夏に背中のニキビが増えるのは皮脂と汗が詰まるからです。露出の多い夏だからこそ背中ケアの需要が高まります。」',
+    },
+  ],
+  autumn: [
+    {
+      cat: 'hair',
+      concern: '抜け毛が急増した気がする',
+      trigger: '9〜11月の秋の換毛期',
+      cause: '夏の紫外線・熱ダメージで弱ったヘアサイクルが秋に一気にリセットされ、休止期に入る毛根が急増する。これは生理現象だが、夏のダメージが大きいほど抜け毛量も多くなる。',
+      cares: [
+        'スカルプエッセンスで毛根への栄養補給・血行促進',
+        'タンパク質・亜鉛・ビオチンを意識したインナーケアの提案',
+        'ヘッドスパメニューを秋の定番として打ち出す提案',
+      ],
+      talk: '「秋は毛髪サイクルの関係で抜け毛が増えやすい季節なんです。夏のダメージを補修する時期でもあります。」',
+    },
+    {
+      cat: 'hair',
+      concern: '髪がパサパサ・ゴワゴワになった',
+      trigger: '夏ダメージが蓄積している9〜10月',
+      cause: '紫外線・塩水・塩素・ドライヤー熱によってコルテックスが損傷し、キューティクルがめくれ上がった状態。内部の水分・タンパク質が抜け出て、髪の手触りと光沢が著しく低下。',
+      cares: [
+        'タンパク質補修系トリートメントで内部を埋める（PPT・ケラチン）',
+        '洗い流さないオイルトリートメントでキューティクルをコーティング',
+        'サロンでの集中補修トリートメントで秋イメチェン前にリセット',
+      ],
+      talk: '「夏のダメージが秋に一番出てくる時期です。イメチェンの前にしっかりケアしておくと仕上がりが全然違います。」',
+    },
+    {
+      cat: 'eye',
+      concern: 'まつ毛が細くなった・ボリュームが出ない',
+      trigger: '夏ダメージ後の9〜10月',
+      cause: '夏の紫外線・塩素ダメージでまつ毛のタンパク質が変性し、脆くなったまつ毛が折れやすくなる。夏にエクステを付けていた場合、ナチュラルまつ毛が細くなっているケースが多い。',
+      cares: [
+        'まつ毛再生・育毛成分配合の美容液で秋の集中ケアを提案',
+        '細くなったまつ毛に負担をかけないライトなエクステに変更',
+        'まつ毛パーマで細くても印象アップできることを提案',
+      ],
+      talk: '「夏に紫外線でまつ毛も細くなっているんです。秋は美容液で集中ケアするのが一番タイミングがいい季節ですよ。」',
+    },
+    {
+      cat: 'nail',
+      concern: '秋カラーに変えたいが色選びが難しい',
+      trigger: '夏から秋への切り替え期（9月〜）',
+      cause: '「何色にしていいかわからない」という迷いが来店のハードルになることも。テラコッタ・くすみカラー・ボルドー系は秋の定番だが、肌色や生活シーンによって似合う色が異なる。',
+      cares: [
+        '肌色診断（パーソナルカラー）に基づくカラー提案',
+        'トレンドカラーのサンプルをシーズン前に棚展示',
+        'ニュアンスカラーのネイルチップを見せながら提案',
+      ],
+      talk: '「秋は色選びで迷う方が多いんです。肌の色に合わせて選ぶと垢抜けますよ。いくつか見てみますか？」',
+    },
+    {
+      cat: 'nail',
+      concern: '爪が乾燥してジェルが割れやすい',
+      trigger: '空気が乾燥し始める10〜11月',
+      cause: '秋から乾燥が始まり爪の柔軟性が低下。爪板が硬くなった状態でジェルが接着されているため、少しの衝撃でヒビが入りやすくなる。爪の先端・サイドからの割れが増える。',
+      cares: [
+        'キューティクルオイルの使用頻度を増やす（秋冬は毎日推奨）',
+        'ハードジェル・ソフトジェルの使い分けを提案',
+        'ネイルオイル入りのハンドクリームをホームケアに',
+      ],
+      talk: '「乾燥し始めるとジェルが割れやすくなります。キューティクルオイルを毎日使うとジェルの持ちも変わりますよ。」',
+    },
+    {
+      cat: 'skin',
+      concern: '肌の乾燥・ツッパリ感が始まる',
+      trigger: '空気が乾燥し始める10〜11月',
+      cause: '秋になると急激に湿度が下がり、肌の経皮水分蒸散量が増加する。夏の紫外線ダメージでバリア機能が低下している状態に乾燥が加わるため、刺激感・ツッパリ感を感じやすい。',
+      cares: [
+        'セラミド・スクワラン配合の高保湿クリームに切り替え',
+        '美容液を化粧水の前に使う「先美容液」習慣の提案',
+        '週1のシートマスク・パック使用を定番化',
+      ],
+      talk: '「秋は湿度が急に下がるので、夏の保湿では足りなくなる時期です。今のうちに切り替えておくと冬の乾燥がラクになります。」',
+    },
+    {
+      cat: 'skin',
+      concern: '夏のシミ・くすみが気になる',
+      trigger: '日焼けシーズン後の9〜10月',
+      cause: '夏に蓄積したメラニンが表皮に浮き上がってくるのが秋。紫外線が弱まるこの時期は美白ケアに最も適したシーズン。光老化（シワ・たるみ）の補修にも最適なタイミング。',
+      cares: [
+        'ビタミンC・アルブチン・ナイアシンアミド配合の美白美容液',
+        'エステではピーリング・イオン導入・フォトフェイシャルを提案',
+        '継続ケアを促すための次回予約を夏後に必ず入れる',
+      ],
+      talk: '「夏のシミが出てくるのが秋です。実はこの時期が美白ケアのゴールデンタイム。紫外線が弱まるので美白成分が浸透しやすくなります。」',
+    },
+  ],
+  winter: [
+    {
+      cat: 'hair',
+      concern: '頭皮・髪の乾燥・フケが増える',
+      trigger: '暖房使用が増える11月〜2月',
+      cause: '暖房による室内の乾燥（湿度40%以下になることも）で、頭皮から水分が急速に蒸発する。皮脂の分泌も落ちるため、乾性フケが増加。静電気で外部刺激も受けやすくなる。',
+      cares: [
+        '保湿成分（セラミド・ヒアルロン酸）配合のスカルプシャンプーに変更',
+        '頭皮用保湿ローションで洗髪後にすぐ補水',
+        '加湿器の使用・室内湿度管理をアドバイス',
+      ],
+      talk: '「冬の暖房って室内の湿度を40%以下にしてしまうんです。肌と同じで頭皮も保湿しないと乾燥フケが増えます。」',
+    },
+    {
+      cat: 'hair',
+      concern: 'カラーの色味がくすむ・暗く見える',
+      trigger: '日照時間が短くなる11月〜2月',
+      cause: '冬は照明環境が変わり、ツヤのない髪は光を反射しにくくなるため色がくすんで見える。また乾燥でキューティクルが開き、カラーの発色自体が悪くなる。',
+      cares: [
+        'ツヤ出しグロス系トリートメントで光反射を改善',
+        '明度より彩度を上げるカラー提案（くすみを飛ばす）',
+        '洗い流さないトリートメントでキューティクルをコーティング',
+      ],
+      talk: '「冬は光が少ないので、ツヤがないと色がくすんで見えるんです。グロス系のトリートメントで一気に変わりますよ。」',
+    },
+    {
+      cat: 'eye',
+      concern: 'まつ毛・目元の乾燥・刺激感',
+      trigger: '暖房・乾燥が強い12月〜2月',
+      cause: '暖房で室内が乾燥すると目自体が乾燥し（ドライアイ）、まつ毛やその周辺の皮膚も水分を失う。乾燥した状態のまつ毛はエクステの重みで折れやすく、グルーの密着も低下する。',
+      cares: [
+        'まつ毛保湿美容液を冬の定番ケアとして提案',
+        '目元用保湿クリームでグルー周りの皮膚も保護',
+        '乾燥が気になる方には軽量エクステへの変更提案',
+      ],
+      talk: '「暖房で乾燥するとまつ毛が脆くなって折れやすくなるんです。美容液で保湿するとモチが全然違います。」',
+    },
+    {
+      cat: 'eye',
+      concern: 'クリスマス・年末イベント前の需要急増',
+      trigger: '12月前後のイベントシーズン',
+      cause: '年末パーティー・クリスマス・忘年会など目元を印象付けたいイベントが集中する。普段エクステをしていない方が初めて来店するきっかけにもなる特別需要期。',
+      cares: [
+        'ボリューム感・華やかさを重視したデザイン提案',
+        '初めての方へのダメージを最小限にした施術の提案',
+        'イベント後のケアとして美容液をセット販売',
+      ],
+      talk: '「年末はいつもより少しだけ華やかにしたいという方が多いです。普段より1〜2ランクボリューム上げるだけで一気に印象変わりますよ。」',
+    },
+    {
+      cat: 'nail',
+      concern: '指先・甘皮のガサガサ・ひび割れ',
+      trigger: '乾燥が最も強まる12月〜2月',
+      cause: '低温・低湿度の冬は指先の経皮水分蒸散が最大化する。頻繁な手洗い・アルコール消毒でさらにバリア機能が破壊される。甘皮が乾燥してガサガサになると爪のキレイさが半減する。',
+      cares: [
+        'キューティクルオイルを1日3回以上（食後など習慣に紐付け）',
+        '就寝前のナイトハンドクリームを提案（グローブで浸透促進）',
+        'ケア用の甘皮処理をルーティン施術に加える提案',
+      ],
+      talk: '「冬のネイルはケアが全てです。甘皮がガサガサだといくらジェルが綺麗でも半減してしまいます。」',
+    },
+    {
+      cat: 'nail',
+      concern: '年末・成人式前のデザイン需要',
+      trigger: '12月〜1月の行事シーズン',
+      cause: '年末・お正月・成人式（1月）と続く特別行事で、通常より凝ったデザイン・和柄・フォーマルなネイルの需要が急増。予約が取れないという声も多いピーク期。',
+      cares: [
+        '成人式・正月用和柄デザインのサンプルを11月から展示',
+        '年末に向けた予約先取りキャンペーンの提案',
+        '行事後の補修メニューとリペアを次回に提案',
+      ],
+      talk: '「成人式や年末は予約が早めに埋まります。今日ご予約いただけると確実に間に合います。」',
+    },
+    {
+      cat: 'skin',
+      concern: '肌の乾燥・粉吹き・ツッパリが深刻化',
+      trigger: '乾燥が最も厳しい12月〜2月',
+      cause: '気温・湿度がともに低下し、皮脂分泌も減少するため保護膜が薄くなる。暖房による温度差が皮脂分泌を乱し、インナードライ（内側乾燥・外側皮脂）状態になりやすい。',
+      cares: [
+        '水分・油分を同時に補う乳液・クリームへのアップグレード',
+        '美容オイルを化粧水の後に重ねる「オイル仕込み保湿」の提案',
+        'ホームケアに週1の集中保湿パックを追加',
+      ],
+      talk: '「冬の肌は油分が足りていないことが多いです。クリームの前にオイルを一滴重ねるだけで乾燥が全然違います。」',
+    },
+    {
+      cat: 'skin',
+      concern: '手足のカサカサ・かかとのひび割れ',
+      trigger: '乾燥が最も強まる12月〜2月',
+      cause: '手足の皮膚は皮脂腺が少なく、冬の乾燥に弱い。特にかかとは重力と摩擦が集中するため角質化が進みやすく、放置するとひび割れ（皸）が痛みを伴うほどひどくなることも。',
+      cares: [
+        '尿素・ヘパリン類似物質配合のフットクリームを毎日塗布',
+        'フットピーリングパックで古い角質を一気にオフ',
+        'エステではフットケアメニューを冬の定番として打ち出し',
+      ],
+      talk: '「かかとのひび割れって放置するほど悪化するんです。冬の間だけでもフットクリームを毎日塗る習慣をつけると全然違います。」',
+    },
+  ],
+};
+
+const seasonLabels = {
+  spring: '春のお悩み — SPRING CONCERNS',
+  summer: '夏のお悩み — SUMMER CONCERNS',
+  autumn: '秋のお悩み — AUTUMN CONCERNS',
+  winter: '冬のお悩み — WINTER CONCERNS',
+};
+
+let currentSeason = 'spring';
+let currentCat = 'all';
+
+function render() {
+  const grid = document.getElementById('cardsGrid');
+  const items = DB[currentSeason].filter(d => currentCat === 'all' || d.cat === currentCat);
+  document.getElementById('seasonLabel').textContent = seasonLabels[currentSeason];
+
+  if (!items.length) {
+    grid.innerHTML = '<div class="empty">このカテゴリの悩みはありません</div>';
+    return;
+  }
+
+  grid.innerHTML = items.map((d, i) => {
+    const savedKey = `${currentSeason}-${d.cat}-${i}-`;
+    const slots = [0,1,2].map(n => {
+      const saved = localStorage.getItem(savedKey + n) || '';
+      return `<input class="merch-input${saved ? ' filled' : ''}" type="text" placeholder="商材名を記入..." value="${saved.replace(/"/g, '&quot;')}" data-key="${savedKey}${n}" oninput="saveInput(this)">`;
+    }).join('');
+
+    return `
+    <div class="card ${d.cat}" style="animation-delay:${i * 0.04}s">
+      <div class="card-cat-bar"></div>
+      <div class="card-concern">${d.concern}</div>
+      <div class="card-trigger">📅 ${d.trigger}</div>
+
+      <div class="section-title">原因</div>
+      <div class="cause-text">${d.cause}</div>
+
+      <div class="section-title">ケア方法</div>
+      <ul class="care-list">
+        ${d.cares.map((c, ci) => `
+        <li class="care-item">
+          <span class="care-num">${ci+1}</span>
+          <span>${c}</span>
+        </li>`).join('')}
+      </ul>
+
+      <div class="merch-slot">
+        <div class="merch-label">推奨商材（記入欄）</div>
+        <div class="merch-slots">${slots}</div>
+      </div>
+
+      <div class="talk-cue">${d.talk}</div>
+    </div>`;
+  }).join('');
+}
+
+function saveInput(el) {
+  try { localStorage.setItem(el.dataset.key, el.value); } catch(e) {}
+  el.classList.toggle('filled', !!el.value);
+}
+
+document.getElementById('seasonNav').addEventListener('click', e => {
+  const btn = e.target.closest('.season-btn');
+  if (!btn) return;
+  document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentSeason = btn.dataset.season;
+  render();
+});
+
+document.getElementById('catNav').addEventListener('click', e => {
+  const btn = e.target.closest('.cat-btn');
+  if (!btn) return;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCat = btn.dataset.cat;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
